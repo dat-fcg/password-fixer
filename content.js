@@ -66,6 +66,10 @@ function fixInputFields() {
       if (fixed) {
         fixedFieldsCount++;
       }
+    
+      setTimeout(() => {
+        input.focus()
+      }, 100);
     }
 
     else if (isUsernameLike){
