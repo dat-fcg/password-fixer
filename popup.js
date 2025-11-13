@@ -75,6 +75,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     setTimeout(function() {
       feedbackElement.style.display = 'none';
-    }, 3000);
+    }, 10000);
   }
 });
