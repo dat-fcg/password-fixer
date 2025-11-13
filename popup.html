@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Manager Fixer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="12" fill="#21808D"/>
+        <path d="M32 18C26.48 18 22 22.48 22 28V32C20.9 32 20 32.9 20 34V44C20 45.1 20.9 46 22 46H42C43.1 46 44 45.1 44 44V34C44 32.9 43.1 32 42 32V28C42 22.48 37.52 18 32 18ZM32 20C36.42 20 40 23.58 40 28V32H24V28C24 23.58 27.58 20 32 20ZM32 36C33.1 36 34 36.9 34 38C34 39.1 33.1 40 32 40C30.9 40 30 39.1 30 38C30 36.9 30.9 36 32 36Z" fill="#FCFCF9"/>
+      </svg>
+      <h1>Password Manager Fixer</h1>
+    </div>
+    
+    <div class="popup-content">
+      <div class="status-section">
+        <div class="status-item">
+          <span class="status-label">Status:</span>
+          <span class="status-value" id="status">Active</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Fields Fixed:</span>
+          <span class="status-value" id="count">0</span>
+        </div>
+      </div>
+      
+      <div class="toggle-section">
+        <label class="toggle-label">
+          <input type="checkbox" id="toggleEnabled" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Enable Extension</span>
+        </label>
+      </div>
+      
+      <button id="manualFix" class="btn-primary">Fix Fields Now</button>
+      
+      <div class="info-section">
+        <h3>How it works:</h3>
+        <ul>
+          <li>Converts text inputs to password type</li>
+          <li>Enables autocomplete on password fields</li>
+          <li>Monitors for dynamically added fields</li>
+          <li>Works automatically on page load</li>
+        </ul>
+      </div>
+      
+      <div class="feedback" id="feedback" style="display: none;"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
