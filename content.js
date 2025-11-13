@@ -40,7 +40,6 @@ function toggle(checked, checkBox){
  */
 function fixInputFields() {
   const inputs = document.querySelectorAll('input');
-  
   inputs.forEach(input => {
     let fixed = false;
     
@@ -69,14 +68,14 @@ function fixInputFields() {
       }
     }
 
-    if (isUsernameLike){
+    else if (isUsernameLike){
       setTimeout(() => {
         input.value = '';
         console.log('Emptying username-like field:', input);
       }, 200);
     }
 
-    if (isCheckboxLike){
+    else if (isCheckboxLike){
       setTimeout(() => {
         toggle(false, input);
         console.log('Resetting checkbox-like field:', input);
