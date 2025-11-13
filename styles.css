@@ -1,0 +1,254 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #134252;
+  background-color: #FCFCF9;
+}
+
+.popup-container {
+  padding: 16px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(94, 82, 64, 0.12);
+}
+
+.popup-header svg {
+  flex-shrink: 0;
+}
+
+.popup-header h1 {
+  font-size: 16px;
+  font-weight: 550;
+  color: #134252;
+}
+
+.popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.status-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #FFFFFE;
+  border: 1px solid rgba(94, 82, 64, 0.12);
+  border-radius: 8px;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label {
+  font-size: 13px;
+  color: #626C71;
+}
+
+.status-value {
+  font-weight: 550;
+  color: #21808D;
+}
+
+.toggle-section {
+  padding: 12px;
+  background: #FFFFFE;
+  border: 1px solid rgba(94, 82, 64, 0.12);
+  border-radius: 8px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  appearance: none;
+  background: rgba(94, 82, 64, 0.12);
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-label input[type="checkbox"]:checked {
+  background: #21808D;
+}
+
+.toggle-label input[type="checkbox"]::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s;
+}
+
+.toggle-label input[type="checkbox"]:checked::before {
+  transform: translateX(20px);
+}
+
+.toggle-text {
+  font-size: 14px;
+  color: #134252;
+  font-weight: 500;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 10px 16px;
+  background: #21808D;
+  color: #FCFCF9;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #1D7480;
+}
+
+.btn-primary:active {
+  background: #1A6873;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.info-section {
+  padding: 12px;
+  background: rgba(33, 128, 141, 0.08);
+  border-radius: 8px;
+}
+
+.info-section h3 {
+  font-size: 13px;
+  font-weight: 550;
+  margin-bottom: 8px;
+  color: #134252;
+}
+
+.info-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.info-section li {
+  font-size: 12px;
+  color: #626C71;
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+}
+
+.info-section li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  color: #21808D;
+}
+
+.feedback {
+  padding: 10px;
+  background: rgba(33, 128, 141, 0.15);
+  border: 1px solid rgba(33, 128, 141, 0.25);
+  border-radius: 6px;
+  color: #21808D;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1F2121;
+    color: #F5F5F5;
+  }
+  
+  .popup-header h1 {
+    color: #F5F5F5;
+  }
+  
+  .popup-header {
+    border-bottom-color: rgba(119, 124, 124, 0.3);
+  }
+  
+  .status-section,
+  .toggle-section {
+    background: #262828;
+    border-color: rgba(119, 124, 124, 0.15);
+  }
+  
+  .status-label {
+    color: rgba(167, 169, 169, 0.7);
+  }
+  
+  .status-value {
+    color: #32B8C6;
+  }
+  
+  .toggle-text {
+    color: #F5F5F5;
+  }
+  
+  .btn-primary {
+    background: #32B8C6;
+    color: #134252;
+  }
+  
+  .btn-primary:hover {
+    background: #2DA6B2;
+  }
+  
+  .info-section {
+    background: rgba(29, 78, 216, 0.15);
+  }
+  
+  .info-section h3 {
+    color: #F5F5F5;
+  }
+  
+  .info-section li {
+    color: rgba(167, 169, 169, 0.7);
+  }
+  
+  .info-section li::before {
+    color: #32B8C6;
+  }
+  
+  .feedback {
+    background: rgba(50, 184, 198, 0.15);
+    border-color: rgba(50, 184, 198, 0.25);
+    color: #32B8C6;
+  }
+}

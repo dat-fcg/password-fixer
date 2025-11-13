@@ -5,19 +5,20 @@
 Password Manager Fixer is a Chrome/Edge browser extension designed for investment managers, IT professionals, and anyone who needs browser password managers to work reliably across websites. Some sites use input fields with type="text" and autocomplete="off" for passwords, preventing browsers like Edge or Chrome from saving and autofilling credentials. This extension automatically converts such fields to type="password" and enables autocomplete="on", restoring compatibility with password managers.
 
 ## Features
+
 - Automatically converts all login input fields with type="text" to type="password" and sets autocomplete="on"
 
 - Real-time monitoring with MutationObserver to fix dynamically added fields
 
 - Popup menu with:
 
- * Manual fix trigger for current page
+    - Manual fix trigger for current page
 
- * Toggle to enable or disable the extension
+    - Toggle to enable or disable the extension
 
- * Counter for how many fields were fixed
+    - Counter for how many fields were fixed
 
- * Usage instructions for the user
+    - Usage instructions for the user
 
 - Simple and professional design
 
@@ -46,6 +47,7 @@ Password Manager Fixer is a Chrome/Edge browser extension designed for investmen
 - Open the extension's popup to see how many fields were fixed, trigger a manual scan, or toggle functionality.
 
 ## Troubleshooting
+
 - If passwords are still not being saved, ensure the extension is enabled.
 
 - Click the popup’s manual trigger if automatic fixes don’t occur immediately.

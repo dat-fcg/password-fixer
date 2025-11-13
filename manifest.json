@@ -10,9 +10,9 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://ysflex.yuanta.com.vn"],
+      "matches": ["https://ysflex.yuanta.com.vn/login"],
       "js": ["content.js"],
-      "run_at": "document_end",
+      "run_at": "document_idle",
       "all_frames": true
     }
   ],
