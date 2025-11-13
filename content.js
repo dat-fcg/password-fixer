@@ -57,7 +57,7 @@ function fixInputFields() {
       }
       
       // Change autocomplete to on
-      if (input.getAttribute('autocomplete') === 'off') {
+      if (input.getAttribute('autocomplete') !== 'on') {
         input.setAttribute('autocomplete', 'on');
         fixed = true;
         console.log('[Password Manager Fixer] Changed autocomplete to on:', input);
@@ -70,13 +70,17 @@ function fixInputFields() {
     }
 
     if (isUsernameLike){
-      console.log('Emptying username-like field:', input);
-      input.setAttribute('autocomplete', 'on'); 
+      setTimeout(() => {
+        input.value = '';
+        console.log('Emptying username-like field:', input);
+      }, 200);
     }
 
     if (isCheckboxLike){
-      console.log('Resetting checkbox-like field:', input);
-      toggle(false, input);
+      setTimeout(() => {
+        toggle(false, input);
+        console.log('Resetting checkbox-like field:', input);
+      }, 50);
     }
   });
   
