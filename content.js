@@ -2,6 +2,13 @@
 let fixedFieldsCount = 0;
 let isEnabled = true;
 
+
+chrome.runtime.onConnect.addListener(port => {
+  port.onMessage.addListener(msg => {
+    // Handle message however you want
+  });
+});
+
 // Check if extension is enabled
 chrome.storage.sync.get(['enabled'], function(result) {
   isEnabled = result.enabled !== false;
@@ -12,17 +19,26 @@ chrome.storage.sync.get(['enabled'], function(result) {
 
 function initializeFixer() {
   console.log('[Password Manager Fixer] Initializing...');
-  
   // Fix existing fields
-  fixPasswordFields();
+  fixInputFields();
   
   // Set up mutation observer for dynamically added fields
   setupMutationObserver();
   
-  console.log('[Password Manager Fixer] Initialized. Fixed', fixedFieldsCount, 'fields.');
 }
 
-function fixPasswordFields() {
+function toggle(checked, checkBox){
+  if (checked != checkBox.checked){
+    checkBox.click()
+  }
+}
+
+/**
+ * Fixes password fields by changing type to password and enabling autocomplete.
+ * Also resets username-like fields and checkbox-like fields.
+ * @returns {undefined}
+ */
+function fixInputFields() {
   const inputs = document.querySelectorAll('input');
   
   inputs.forEach(input => {
@@ -30,7 +46,8 @@ function fixPasswordFields() {
     
     // Check if this is likely a password field
     const isPasswordLike = checkIfPasswordField(input);
-    
+    const isUsernameLike = checkIfUsernameField(input); 
+    const isCheckboxLike = checkIfCheckboxField(input);
     if (isPasswordLike) {
       // Change type to password
       if (input.type === 'text') {
@@ -46,15 +63,20 @@ function fixPasswordFields() {
         console.log('[Password Manager Fixer] Changed autocomplete to on:', input);
       }
       
-      // Also set autocomplete if it's not set
-      if (!input.hasAttribute('autocomplete')) {
-        input.setAttribute('autocomplete', 'current-password');
-        fixed = true;
-      }
       
       if (fixed) {
         fixedFieldsCount++;
       }
+    }
+
+    if (isUsernameLike){
+      console.log('Emptying username-like field:', input);
+      input.setAttribute('autocomplete', 'on'); 
+    }
+
+    if (isCheckboxLike){
+      console.log('Resetting checkbox-like field:', input);
+      toggle(false, input);
     }
   });
   
@@ -75,17 +97,22 @@ function checkIfPasswordField(input) {
   
   const passwordKeywords = [
     'password', 'passwd', 'pwd', 'pass',
-    'secret', 'credential', 'login'
   ];
   
   // Check if any password-related keywords are in the field attributes
   const allText = name + ' ' + id + ' ' + className + ' ' + placeholder + ' ' + ariaLabel;
   const hasPasswordKeyword = passwordKeywords.some(keyword => allText.includes(keyword));
   
-  // Also check if autocomplete is explicitly off (suspicious behavior)
-  const hasAutocompleteOff = input.getAttribute('autocomplete') === 'off';
   
-  return hasPasswordKeyword || (input.type === 'text' && hasAutocompleteOff);
+  return hasPasswordKeyword 
+}
+
+function checkIfUsernameField(input){
+  return input.id.includes('username');
+}
+
+function checkIfCheckboxField(input){
+  return input.type === 'checkbox';
 }
 
 function setupMutationObserver() {
@@ -112,7 +139,7 @@ function setupMutationObserver() {
     });
     
     if (shouldFix) {
-      fixPasswordFields();
+      fixInputFields();
     }
   });
   
@@ -125,14 +152,14 @@ function setupMutationObserver() {
 // Listen for messages from popup
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'manualFix') {
-    fixPasswordFields();
+    fixInputFields();
     sendResponse({ count: fixedFieldsCount });
   } else if (request.action === 'getCount') {
     sendResponse({ count: fixedFieldsCount });
   } else if (request.action === 'toggleEnabled') {
     isEnabled = request.enabled;
     if (isEnabled) {
-      fixPasswordFields();
+      fixInputFields();
     }
     sendResponse({ success: true });
   }

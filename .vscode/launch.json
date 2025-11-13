@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Launch Chrome with Extension",
+      "url": "https://ysflex.yuanta.com.vn/login", // Replace with the URL where your content script runs
+      "webRoot": "${workspaceFolder}",
+      "userDataDir": false // Ensures a fresh profile for debugging
+    }
+  ]
+}
