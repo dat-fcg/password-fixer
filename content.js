@@ -96,22 +96,15 @@ function fixInputFields() {
 
 function checkIfPasswordField(input) {
   // Check various indicators that this might be a password field
-  const name = (input.name || '').toLowerCase();
   const id = (input.id || '').toLowerCase();
-  const className = (input.className || '').toLowerCase();
-  const placeholder = (input.placeholder || '').toLowerCase();
-  const ariaLabel = (input.getAttribute('aria-label') || '').toLowerCase();
   
   const passwordKeywords = [
     'password', 'passwd', 'pwd', 'pass',
   ];
   
   // Check if any password-related keywords are in the field attributes
-  const allText = name + ' ' + id + ' ' + className + ' ' + placeholder + ' ' + ariaLabel;
-  const hasPasswordKeyword = passwordKeywords.some(keyword => allText.includes(keyword));
-  
-  
-  return hasPasswordKeyword 
+  // Check that the input id starts with id_{passwordKeyword} to avoid false positives
+  return passwordKeywords.some(keyword => id.startsWith('id_' + keyword));
 }
 
 function checkIfUsernameField(input){
