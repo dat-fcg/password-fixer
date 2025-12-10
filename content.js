@@ -56,8 +56,8 @@ function fixInputFields() {
       }
       
       // Change autocomplete to on
-      if (input.getAttribute('autocomplete') !== 'on') {
-        input.setAttribute('autocomplete', 'on');
+      if (input.getAttribute('autocomplete') !== null) {
+        input.removeAttribute('autocomplete');
         fixed = true;
         console.log('[Password Manager Fixer] Changed autocomplete to on:', input);
       }
