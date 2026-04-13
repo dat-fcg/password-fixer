@@ -112,7 +112,8 @@ function checkIfUsernameField(input){
 }
 
 function checkIfCheckboxField(input){
-  return input.type === 'checkbox';
+  // Check that the input.type is checkbox and the span next to the parent container of this checkbox has the text "Remember account"
+  return input.type === 'checkbox' && input.parentElement && input.parentElement.parentElement && input.parentElement.parentElement.querySelectorAll("span").values().some(span => span.textContent.includes('Remember account'))
 }
 
 function setupMutationObserver() {
