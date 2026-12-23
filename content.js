@@ -46,7 +46,6 @@ function fixInputFields() {
     // Check if this is likely a password field
     const isPasswordLike = checkIfPasswordField(input);
     const isUsernameLike = checkIfUsernameField(input); 
-    const isCheckboxLike = checkIfCheckboxField(input);
     if (isPasswordLike) {
       // Change type to password
       if (input.type === 'text') {
@@ -55,11 +54,11 @@ function fixInputFields() {
         console.log('[Password Manager Fixer] Changed type to password:', input);
       }
       
-      // Change autocomplete to on
+      // Remove autocomplete attribute if present
       if (input.getAttribute('autocomplete') !== null) {
         input.removeAttribute('autocomplete');
         fixed = true;
-        console.log('[Password Manager Fixer] Changed autocomplete to on:', input);
+        console.log('[Password Manager Fixer] Remove autocomplete:', input);
       }
       
       
@@ -79,12 +78,6 @@ function fixInputFields() {
       }, 200);
     }
 
-    else if (isCheckboxLike){
-      setTimeout(() => {
-        toggle(false, input);
-        console.log('Resetting checkbox-like field:', input);
-      }, 50);
-    }
   });
   
   // Send updated count to popup
@@ -95,20 +88,17 @@ function fixInputFields() {
 }
 
 function checkIfPasswordField(input) {
-  // Check various indicators that this might be a password field
-  const id = (input.id || '').toLowerCase();
-  
-  const passwordKeywords = [
-    'password', 'passwd', 'pwd', 'pass',
-  ];
-  
-  // Check if any password-related keywords are in the field attributes
-  // Check that the input id starts with id_{passwordKeyword} to avoid false positives
-  return passwordKeywords.some(keyword => id.startsWith('id_' + keyword));
+  // Check type of input is password and placeholder is "Enter password" or "Nhập mật khẩu"
+  const inputType = input.type.toLowerCase();
+  const placeHolder = input.placeholder.toLowerCase();
+  return inputType === 'password' && (placeHolder.includes('enter password') || placeHolder.includes('nhập mật khẩu'));
 }
 
 function checkIfUsernameField(input){
-  return input.id.includes('username');
+  // Check type of input is text and placeholder is "Enter username" or "Nhập tên đăng nhập"
+  const inputType = input.type.toLowerCase();
+  const placeHolder = input.placeholder.toLowerCase();
+  return inputType === 'text' && (placeHolder.includes('login name') || placeHolder.includes('tên đăng nhập'));
 }
 
 function checkIfCheckboxField(input){
